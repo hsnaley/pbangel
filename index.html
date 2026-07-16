@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Angel Wedding Program | Pittsburgh Brides</title>
+  <meta name="description" content="Meet Kaely and Mikey, the Pittsburgh couple at the heart of the Angel Wedding Program, and the community helping them reach the aisle.">
+  <style>
+    @font-face{font-family:Nunito;src:url('fonts/Nunito-Regular.ttf');font-weight:400;font-display:swap}
+    @font-face{font-family:Nunito;src:url('fonts/Nunito-SemiBold.ttf');font-weight:600;font-display:swap}
+    @font-face{font-family:Nunito;src:url('fonts/Nunito-ExtraBold.ttf');font-weight:800;font-display:swap}
+    @font-face{font-family:Playfair;src:url('fonts/Playfair.ttf');font-weight:400 700;font-display:swap}
+    :root{--black:#050517;--gold:#f8b842;--gray:#d3d5d7;--white:#fff;--muted:#52535e;--line:rgba(5,5,23,.18);--nav:72px}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{background:var(--white);color:var(--black);font-family:Nunito,system-ui,sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+    img{display:block;width:100%}
+    a{color:inherit;text-decoration:none}
+    button{font:inherit}
+    h1,h2,h3{font-weight:800;line-height:1.06;letter-spacing:0}
+    .serif{font-family:Playfair,Georgia,serif;font-style:italic;font-weight:600}
+    .wrap{width:min(1180px,calc(100% - 80px));margin-inline:auto}
+    .eyebrow{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:0}
+    .eyebrow::before{content:"";width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:8px solid var(--gold)}
+    .progress{position:fixed;inset:0 auto auto 0;width:100%;height:3px;background:var(--gold);transform:scaleX(0);transform-origin:left;z-index:100}
+    .button{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border:1px solid transparent;border-radius:3px;background:var(--gold);color:var(--black);font-weight:800;transition:transform .2s,background .2s,color .2s}
+    .button:hover{transform:translateY(-2px);background:var(--white)}
+    .button.outline{background:transparent;border-color:currentColor;color:var(--white)}
+    .button.outline:hover{background:var(--white);color:var(--black)}
+
+    nav{height:var(--nav);position:fixed;z-index:90;inset:0 0 auto;background:rgba(255,255,255,.94);border-bottom:1px solid rgba(5,5,23,.1);backdrop-filter:blur(14px)}
+    .nav-inner{height:100%;width:min(1280px,calc(100% - 56px));margin:auto;display:flex;align-items:center;justify-content:space-between}
+    .logo{width:176px;height:auto}
+    .menu{display:flex;align-items:center;gap:24px;font-size:14px;font-weight:800}
+    .menu a{padding:25px 0 21px;border-bottom:3px solid transparent}
+    .menu a:hover,.menu a.active{border-color:var(--gold)}
+    .menu-toggle{display:none;width:44px;height:44px;background:transparent;border:0;position:relative;cursor:pointer}
+    .menu-toggle span,.menu-toggle::before,.menu-toggle::after{content:"";position:absolute;left:10px;width:24px;height:2px;background:var(--black);transition:.2s}
+    .menu-toggle::before{top:14px}.menu-toggle span{top:21px}.menu-toggle::after{top:28px}
+
+    .hero{height:min(820px,86svh);min-height:650px;margin-top:var(--nav);position:relative;display:flex;align-items:flex-end;color:var(--white);overflow:hidden}
+    .hero-media{position:absolute;inset:0}
+    .hero-media picture{display:block;height:100%}
+    .hero-media img{height:100%;object-fit:cover;object-position:center 28%}
+    .hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,5,23,.9) 0%,rgba(5,5,23,.62) 42%,rgba(5,5,23,.12) 76%),linear-gradient(0deg,rgba(5,5,23,.56),transparent 55%)}
+    .hero-content{position:relative;z-index:2;padding-bottom:74px;max-width:720px}
+    .hero .eyebrow{color:var(--white)}
+    .hero h1{font-size:72px;margin:18px 0 22px;max-width:700px}
+    .hero h1 .serif{color:var(--gold);text-shadow:-2px -2px 0 var(--black),2px -2px 0 var(--black),-2px 2px 0 var(--black),2px 2px 0 var(--black),0 3px 0 var(--black)}
+    .hero p{font-size:20px;max-width:610px;color:rgba(255,255,255,.88)}
+    .date-row{margin-top:30px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+    .date{font-size:18px;font-weight:800;color:var(--gold)}
+    .countdown{border-left:1px solid rgba(255,255,255,.45);padding-left:18px;font-size:14px;font-weight:700}
+    .credit{position:absolute;right:22px;bottom:18px;z-index:3;font-size:11px;text-transform:uppercase;color:rgba(255,255,255,.75)}
+
+    .marquee{height:58px;background:var(--black);color:var(--white);overflow:hidden;display:flex;align-items:center}
+    .track{display:flex;width:max-content;animation:marquee 30s linear infinite}
+    .track span{white-space:nowrap;font-weight:800;padding:0 24px;display:flex;align-items:center;gap:24px}
+    .track span::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold)}
+    @keyframes marquee{to{transform:translateX(-50%)}}
+
+    section{padding:108px 0}
+    .intro{background:var(--white)}
+    .intro-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:90px;align-items:start}
+    .intro h2{font-size:54px;margin-top:16px}
+    .intro h2 .serif{color:var(--gold)}
+    .intro-copy p{font-size:20px;color:var(--muted)}
+    .intro-copy p+p{margin-top:20px}
+    .intro-copy strong{color:var(--black)}
+
+    .couple{background:var(--gray)}
+    .couple-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:72px;align-items:center}
+    .portrait{position:relative}
+    .portrait img{aspect-ratio:3/2;object-fit:cover;border-radius:5px;box-shadow:0 28px 64px rgba(5,5,23,.2)}
+    .portrait::before{content:"";position:absolute;inset:-16px 42% 42% -16px;border:2px solid var(--black);border-radius:5px}
+    .couple-copy{position:relative}
+    .couple-copy h2{font-size:52px;margin:16px 0 22px}
+    .couple-copy h2 .serif{color:var(--black)}
+    .couple-copy p{font-size:18px;color:#42434d}
+    .couple-copy p+p{margin-top:16px}
+    .names{margin-top:28px;font-size:14px;font-weight:800;text-transform:uppercase}
+
+    .quote-band{background:var(--black);color:var(--white);position:relative;overflow:hidden}
+    .quote-band::before{content:"";position:absolute;inset:0;background:url('img/texture.jpg') center/cover;opacity:.35}
+    .quote-wrap{position:relative;z-index:1;text-align:center;max-width:1000px;margin:auto;padding-inline:40px}
+    blockquote{font-size:52px;font-weight:800;line-height:1.16}
+    blockquote .serif{color:var(--gold)}
+    .quote-source{margin-top:28px;color:rgba(255,255,255,.7);font-weight:700}
+
+    .journey{background:var(--white)}
+    .section-head{max-width:720px;margin-bottom:60px}
+    .section-head h2{font-size:54px;margin:16px 0 18px}
+    .section-head p{font-size:19px;color:var(--muted)}
+    .timeline{border-top:1px solid var(--line)}
+    .moment{display:grid;grid-template-columns:160px 1fr;gap:44px;padding:31px 0;border-bottom:1px solid var(--line)}
+    .moment .when{font-weight:800;color:var(--black)}
+    .moment h3{font-size:24px;margin-bottom:8px}
+    .moment p{color:var(--muted);max-width:780px}
+
+    .definition{background:var(--black);color:var(--white);padding:0}
+    .definition-grid{display:grid;grid-template-columns:1fr 1fr;min-height:700px}
+    .definition-image img{height:100%;object-fit:cover}
+    .definition-copy{padding:90px;display:flex;flex-direction:column;justify-content:center;background:var(--black);position:relative}
+    .definition-copy::before{content:"";position:absolute;inset:0;background:url('img/texture.jpg') center/cover;opacity:.28}
+    .definition-copy>*{position:relative}
+    .definition-copy h2{font-size:52px;margin:16px 0 24px}
+    .definition-copy h2 .serif{color:var(--gold)}
+    .definition-copy p{font-size:18px;color:rgba(255,255,255,.75)}
+    .definition-copy p+p{margin-top:18px}
+    .definition-copy .button{margin-top:32px;align-self:flex-start}
+
+    .impact{background:var(--gray)}
+    .impact-head{text-align:center;max-width:800px;margin:0 auto 58px}
+    .impact-head h2{font-size:54px;margin:16px 0 18px}
+    .impact-head p{font-size:19px;color:var(--muted)}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);background:var(--black);color:var(--white);border:1px solid #85868c;border-radius:6px;padding:46px 24px}
+    .stat{text-align:center;padding:4px 20px}
+    .stat+.stat{border-left:1px solid rgba(211,213,215,.4)}
+    .num{font-size:62px;line-height:1;font-weight:800;color:var(--gold)}
+    .label{font-size:14px;margin-top:13px;font-weight:800;color:var(--gray)}
+    .contributors{margin-top:58px;display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid rgba(5,5,23,.28);border-bottom:1px solid rgba(5,5,23,.28)}
+    .contributor{padding:27px 24px;text-align:center;font-weight:800}
+    .contributor+.contributor{border-left:1px solid rgba(5,5,23,.28)}
+
+    .photo-story{padding:0;background:var(--black)}
+    .photo-grid{display:grid;grid-template-columns:1.25fr .75fr;grid-template-rows:360px 360px;gap:4px}
+    .photo-grid figure:first-child{grid-row:1/3}
+    .photo-grid img{height:100%;object-fit:cover}
+
+    .podcast{background:var(--white)}
+    .podcast-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:76px;align-items:center}
+    .podcast-image img{aspect-ratio:4/3;object-fit:cover;border-radius:5px}
+    .podcast-copy h2{font-size:52px;margin:16px 0 22px}
+    .podcast-copy h2 .serif{color:var(--gold)}
+    .podcast-copy p{font-size:18px;color:var(--muted)}
+    .podcast-copy .episode{margin:24px 0 30px;padding:20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-weight:800}
+    .podcast .button:hover{background:var(--black);color:var(--white)}
+
+    .next{background:var(--black);color:var(--white);text-align:center;position:relative;overflow:hidden}
+    .next::before{content:"";position:absolute;inset:0;background:url('img/together.webp') center 46%/cover;opacity:.24}
+    .next::after{content:"";position:absolute;inset:0;background:rgba(5,5,23,.68)}
+    .next-inner{position:relative;z-index:1;max-width:900px;margin:auto}
+    .next h2{font-size:58px;margin:16px 0 20px}
+    .next h2 .serif{color:var(--gold)}
+    .next p{font-size:20px;color:rgba(255,255,255,.78);max-width:700px;margin:0 auto 34px}
+    .next-actions{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+
+    footer{background:var(--black);color:var(--gray);border-top:1px solid rgba(255,255,255,.18);padding:46px 0 28px}
+    .footer-top{display:flex;justify-content:space-between;align-items:center;gap:30px}
+    .footer-logo{width:200px}
+    .footer-links{display:flex;gap:24px;font-size:14px;font-weight:700;flex-wrap:wrap}
+    .footer-links a:hover{color:var(--gold)}
+    .footer-base{display:flex;justify-content:space-between;gap:20px;margin-top:28px;padding-top:22px;border-top:1px solid rgba(255,255,255,.16);font-size:12px}
+
+    .reveal{opacity:0;transform:translateY(20px);transition:opacity .65s ease,transform .65s ease}
+    .reveal.visible{opacity:1;transform:none}
+    @media(max-width:980px){
+      .wrap{width:min(100% - 48px,760px)}
+      .menu-toggle{display:block}.menu{display:none;position:absolute;top:var(--nav);left:0;right:0;background:var(--white);padding:14px 24px 24px;box-shadow:0 18px 36px rgba(5,5,23,.12)}.menu.open{display:grid}.menu a{padding:11px 0}
+      .hero{height:80svh;min-height:590px}.hero h1{font-size:54px}.hero-content{padding-bottom:54px}
+      section{padding:80px 0}
+      .intro-grid,.couple-grid,.podcast-grid{grid-template-columns:1fr;gap:45px}
+      .intro h2,.couple-copy h2,.section-head h2,.impact-head h2,.podcast-copy h2{font-size:44px}
+      .definition-grid{grid-template-columns:1fr}.definition-image{height:500px}.definition-copy{padding:70px 48px}
+      .contributors{grid-template-columns:1fr 1fr}.contributor:nth-child(3){border-left:0;border-top:1px solid rgba(5,5,23,.28)}.contributor:nth-child(4){border-top:1px solid rgba(5,5,23,.28)}
+      blockquote{font-size:42px}
+    }
+    @media(max-width:640px){
+      :root{--nav:64px}.nav-inner{width:calc(100% - 32px)}.logo{width:145px}
+      .wrap{width:calc(100% - 36px)}
+      .hero{height:78svh;min-height:560px;align-items:flex-end}.hero-media img{object-position:58% center}.hero-media::after{background:linear-gradient(0deg,rgba(5,5,23,.95) 0%,rgba(5,5,23,.48) 68%,rgba(5,5,23,.1))}.hero-content{padding-bottom:38px}.hero h1{font-size:40px;margin:14px 0 16px}.hero p{font-size:16px}.date-row{margin-top:20px}.credit{display:none}
+      section{padding:66px 0}.intro h2,.couple-copy h2,.section-head h2,.impact-head h2,.podcast-copy h2,.definition-copy h2{font-size:36px}.intro-copy p{font-size:17px}
+      .portrait::before{display:none}.quote-wrap{padding-inline:20px}blockquote{font-size:34px}
+      .moment{grid-template-columns:1fr;gap:7px;padding:24px 0}.moment h3{font-size:21px}
+      .definition-image{height:380px}.definition-copy{padding:58px 24px}
+      .stats{grid-template-columns:1fr;padding:25px 22px}.stat{padding:24px 10px}.stat+.stat{border-left:0;border-top:1px solid rgba(211,213,215,.4)}.num{font-size:54px}
+      .contributors{grid-template-columns:1fr}.contributor+.contributor,.contributor:nth-child(3){border-left:0;border-top:1px solid rgba(5,5,23,.28)}
+      .photo-grid{grid-template-columns:1fr;grid-template-rows:320px 240px 240px}.photo-grid figure:first-child{grid-row:auto}
+      .next h2{font-size:40px}.next p{font-size:17px}
+      .footer-top,.footer-base{align-items:flex-start;flex-direction:column}.footer-links{gap:14px 20px}
+    }
+    @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+  </style>
+</head>
+<body>
+  <div class="progress" aria-hidden="true"></div>
+  <nav aria-label="Primary navigation">
+    <div class="nav-inner">
+      <a href="https://pittsburghbrides.com/"><img class="logo" src="img/logo-black.png" alt="Pittsburgh Brides"></a>
+      <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false"><span></span></button>
+      <div class="menu">
+        <a href="https://pittsburghbrides.com/">Home</a>
+        <a href="https://pittsburghbrides.com/wedding-pros/">Wedding Pros</a>
+        <a href="https://pittsburghbrides.com/blog/">Blog</a>
+        <a href="https://pittsburghbrides.com/about-us/">About Us</a>
+        <a class="active" href="#program">Angel Weddings</a>
+        <a href="https://pittsburghbrides.com/contact-us/">Contact Us</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero" id="top">
+    <div class="hero-media"><picture><source media="(max-width:640px)" srcset="img/portrait.webp"><img src="img/hero.webp" alt="Kaely and Mikey together"></picture></div>
+    <div class="wrap"><div class="hero-content reveal">
+      <div class="eyebrow">The Angel Wedding Program</div>
+      <h1>When strangers become <span class="serif">angels.</span></h1>
+      <p>One Pittsburgh couple. One deeply human wish. A community choosing to carry it with them.</p>
+      <div class="date-row"><span class="date">Kaely + Mikey &nbsp;|&nbsp; 07.26.26</span><span class="countdown" id="countdown">The story continues soon</span></div>
+    </div></div>
+    <span class="credit">Photos: Kaitlyn Logan Photography</span>
+  </header>
+
+  <div class="marquee" aria-hidden="true"><div class="track">
+    <span>Kindness</span><span>Community</span><span>Hope</span><span>Family</span><span>Love</span><span>Pittsburgh</span>
+    <span>Kindness</span><span>Community</span><span>Hope</span><span>Family</span><span>Love</span><span>Pittsburgh</span>
+  </div></div>
+
+  <main>
+    <section class="intro" id="program"><div class="wrap intro-grid">
+      <div class="reveal"><div class="eyebrow">What it is</div><h2>A wedding made possible by <span class="serif">people who care.</span></h2></div>
+      <div class="intro-copy reveal">
+        <p>The <strong>Pittsburgh Brides Angel Wedding Program</strong> supports couples facing uncertain or life-threatening health circumstances, bringing trusted local wedding professionals together to create a meaningful celebration in a shortened timeframe.</p>
+        <p>The name belongs to the people who step forward. Venues, planners, artists, makers, and neighbors offer their time and work without asking what they will receive in return. Pittsburgh Brides calls them <strong>Wedding Angels.</strong></p>
+      </div>
+    </div></section>
+
+    <section class="couple"><div class="wrap couple-grid">
+      <figure class="portrait reveal"><img src="img/portrait.webp" loading="lazy" alt="Kaely and Mikey together"></figure>
+      <div class="couple-copy reveal">
+        <div class="eyebrow">Meet the couple</div>
+        <h2>Kaely + Mikey chose <span class="serif">love without waiting.</span></h2>
+        <p>They met online in 2024, then discovered they had attended the same school, lived in the same apartment community, and shared mutual friends without ever crossing paths.</p>
+        <p>About six weeks into dating, Mikey learned that he had stage 3B intrahepatic cholangiocarcinoma, a rare bile duct cancer. Kaely stayed beside him through surgeries, chemotherapy, biopsies, hospital rooms, and the search for a clinical trial.</p>
+        <p>Through all of it, their wish remained beautifully simple: to become husband and wife in front of God and the family they love.</p>
+        <div class="names">Kaely Klonowski + Michael “Mikey” Haley</div>
+      </div>
+    </div></section>
+
+    <section class="quote-band"><div class="quote-wrap reveal">
+      <blockquote>“I just want to marry this man, and I want to be with my <span class="serif">family.</span>”</blockquote>
+      <div class="quote-source">Kaely, speaking with Dawn on The Point</div>
+    </div></section>
+
+    <section class="journey"><div class="wrap">
+      <div class="section-head reveal"><div class="eyebrow">Their journey</div><h2>From an uncertain season to a date on the <span class="serif">calendar.</span></h2><p>Their story is still being written. These are the moments that brought an entire community to their side.</p></div>
+      <div class="timeline">
+        <article class="moment reveal"><div class="when">2024</div><div><h3>They find each other</h3><p>A Hinge match reveals an almost impossible number of missed connections. The relationship feels easy and immediate.</p></div></article>
+        <article class="moment reveal"><div class="when">Six weeks later</div><div><h3>Everything changes</h3><p>Mikey receives his diagnosis at 25. He gives Kaely every opportunity to walk away. She chooses to walk beside him.</p></div></article>
+        <article class="moment reveal"><div class="when">The proposal</div><div><h3>Both families are already waiting</h3><p>At a scenic overlook, Mikey proposes while their families quietly hide nearby. The moment becomes an early glimpse of the support surrounding them.</p></div></article>
+        <article class="moment reveal"><div class="when">February 2026</div><div><h3>A friend makes one call</h3><p>Kaely's friend Bethany reaches out for help. Dawn meets the couple, hears that family matters more than anything, and says yes.</p></div></article>
+        <article class="moment reveal"><div class="when">Within hours</div><div><h3>Pittsburgh answers</h3><p>Wedding professionals begin offering venues, food, photography, beauty, planning, music, attire, transportation, and more.</p></div></article>
+        <article class="moment reveal"><div class="when">July 26, 2026</div><div><h3>Kaely and Mikey say “I do”</h3><p>Nearly 270 loved ones are expected to witness the day that more than 32 local wedding professionals helped bring within reach.</p></div></article>
+      </div>
+    </div></section>
+
+    <section class="definition"><div class="definition-grid">
+      <div class="definition-image"><img src="img/hands.webp" loading="lazy" alt="Kaely and Mikey reaching toward each other"></div>
+      <div class="definition-copy">
+        <div class="eyebrow">Why it matters</div>
+        <h2>More than a wedding. A reason to look <span class="serif">forward.</span></h2>
+        <p>For months, much of their life had been measured in appointments, treatments, travel, and difficult news. Wedding planning gave Kaely and Mikey something cancer could not take from them: anticipation, shared joy, and time to be engaged.</p>
+        <p>The program does not erase uncertainty. It creates room for a couple to live fully inside a moment that belongs to them.</p>
+        <a class="button" href="https://pittsburghbrides.com/what-is-an-angel-wedding/">Learn About the Program</a>
+      </div>
+    </div></section>
+
+    <section class="impact"><div class="wrap">
+      <div class="impact-head reveal"><div class="eyebrow" style="justify-content:center">The community response</div><h2>A city that said, <span class="serif">“What do you need?”</span></h2><p>Most of the people helping had never met Kaely or Mikey. Their answer arrived before an introduction did.</p></div>
+      <div class="stats reveal">
+        <div class="stat"><div class="num" data-value="32" data-suffix="+">32+</div><div class="label">Pittsburgh wedding pros</div></div>
+        <div class="stat"><div class="num" data-value="270" data-prefix="~">~270</div><div class="label">Family members and friends</div></div>
+        <div class="stat"><div class="num" data-value="50000" data-prefix="$" data-suffix="+">$50,000+</div><div class="label">Goods and services pledged</div></div>
+      </div>
+      <div class="contributors reveal">
+        <div class="contributor">Venues + Planning</div><div class="contributor">Food + Celebration</div><div class="contributor">Photo + Film</div><div class="contributor">Style + Details</div>
+      </div>
+    </div></section>
+
+    <section class="photo-story" aria-label="Kaely and Mikey engagement photographs"><div class="photo-grid">
+      <figure><img src="img/joy.webp" loading="lazy" alt="Kaely and Mikey celebrating together"></figure>
+      <figure><img src="img/greenhouse.webp" loading="lazy" alt="Kaely and Mikey inside a greenhouse"></figure>
+      <figure><img src="img/close.webp" loading="lazy" alt="Kaely and Mikey seated together"></figure>
+    </div></section>
+
+    <section class="podcast"><div class="wrap podcast-grid">
+      <div class="podcast-image reveal"><img src="img/together.webp" loading="lazy" alt="Kaely and Mikey standing back to back"></div>
+      <div class="podcast-copy reveal">
+        <div class="eyebrow">Hear it in their words</div>
+        <h2>Kaely + Mikey on <span class="serif">The Point.</span></h2>
+        <p>Dawn sits down with the couple before the wedding to talk about how they met, Mikey's diagnosis, the proposal, the strength they find in each other, and what it felt like when strangers began raising their hands to help.</p>
+        <div class="episode">Episode 145 &nbsp;|&nbsp; The Angel Wedding Couple</div>
+        <a class="button" href="https://www.youtube.com/@PittsburghBrides">Listen on YouTube</a>
+      </div>
+    </div></section>
+
+    <section class="next"><div class="wrap next-inner reveal">
+      <div class="eyebrow" style="justify-content:center;color:white">The story continues</div>
+      <h2>The next chapter begins <span class="serif">07.26.26.</span></h2>
+      <p>After Kaely and Mikey are married, this page will become the home of their wedding story, the people who made it possible, and the moments still waiting to be photographed.</p>
+      <div class="next-actions">
+        <a class="button" href="mailto:help@pittsburghbrides.com?subject=Angel%20Wedding%20Program">Become a Wedding Angel</a>
+        <a class="button outline" href="https://pittsburghbrides.com/when-strangers-become-angels/">Read the Full Story</a>
+      </div>
+    </div></section>
+  </main>
+
+  <footer><div class="wrap">
+    <div class="footer-top"><img class="footer-logo" src="img/logo-white.png" alt="Pittsburgh Brides"><div class="footer-links"><a href="https://pittsburghbrides.com/">Home</a><a href="https://pittsburghbrides.com/wedding-pros/">Wedding Pros</a><a href="https://pittsburghbrides.com/blog/">Blog</a><a href="https://pittsburghbrides.com/about-us/">About Us</a><a href="https://pittsburghbrides.com/contact-us/">Contact Us</a></div></div>
+    <div class="footer-base"><span>© 2026 Pittsburgh Brides · Pittsburgh, Pennsylvania</span><span>Photos of Kaely + Mikey by Kaitlyn Logan Photography</span></div>
+  </div></footer>
+
+  <script>
+    const progress=document.querySelector('.progress');
+    const updateProgress=()=>{const max=document.documentElement.scrollHeight-innerHeight;progress.style.transform=`scaleX(${max>0?scrollY/max:0})`};
+    addEventListener('scroll',()=>requestAnimationFrame(updateProgress),{passive:true});updateProgress();
+
+    const menuButton=document.querySelector('.menu-toggle'),menu=document.querySelector('.menu');
+    menuButton.addEventListener('click',()=>{const open=menu.classList.toggle('open');menuButton.setAttribute('aria-expanded',String(open));menuButton.setAttribute('aria-label',open?'Close navigation':'Open navigation')});
+
+    const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');revealObserver.unobserve(entry.target)}}),{threshold:.13});
+    document.querySelectorAll('.reveal').forEach(el=>revealObserver.observe(el));
+
+    const wedding=new Date('2026-07-26T12:00:00-04:00'),now=new Date(),days=Math.ceil((wedding-now)/86400000),countdown=document.getElementById('countdown');
+    countdown.textContent=days>1?`${days} days until “I do”`:days===1?'Tomorrow, they say “I do”':days===0?'Today, they say “I do”':'Their wedding story is coming soon';
+
+    const format=n=>n>=1000?n.toLocaleString('en-US'):String(n);
+    const stats=document.querySelector('.stats');
+    if(stats&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+      const statObserver=new IntersectionObserver(([entry])=>{if(!entry.isIntersecting)return;document.querySelectorAll('.num').forEach((el,index)=>{const target=Number(el.dataset.value),prefix=el.dataset.prefix||'',suffix=el.dataset.suffix||'',start=performance.now()+index*140,duration=1800;const tick=t=>{const p=Math.max(0,Math.min(1,(t-start)/duration)),eased=1-Math.pow(1-p,4);el.textContent=prefix+format(Math.round(target*eased))+suffix;if(p<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)});statObserver.disconnect()},{threshold:.45});statObserver.observe(stats)
+    }
+  </script>
+</body>
+</html>
